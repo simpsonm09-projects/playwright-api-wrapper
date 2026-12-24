@@ -2,20 +2,20 @@
 
 # Pinned by digest. Renovate keeps the tag and digest current through the shared
 # preset, and the tag must stay equal to the playwright version in package.json.
-FROM mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27 AS base
+FROM mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199 AS base
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 
 # Install from the Bun lockfile. The browser download is skipped because the base
 # image already carries the pinned Playwright browsers.
-FROM oven/bun:1.4.5-slim AS deps
+FROM oven/bun:1.5.0-slim AS deps
 WORKDIR /app
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
-FROM oven/bun:1.4.5-slim AS prod-deps
+FROM oven/bun:1.5.0-slim AS prod-deps
 WORKDIR /app
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 COPY package.json bun.lock ./
